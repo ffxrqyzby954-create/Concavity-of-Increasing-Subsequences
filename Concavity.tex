@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in,top=1.12in,bottom=1.11in,headheight=16pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{25,53,81}
+\definecolor{link}{RGB}{18,82,116}
+\hypersetup{colorlinks=true,urlcolor=link,citecolor=link,linkcolor=link,
+  pdfauthor={Zhoudingn Liu},pdftitle={Concavity of the mean length of a longest increasing subsequence},pdfsubject={Preliminary Research Draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Concavity for increasing subsequences}
+\fancyhead[R]{\small Zhoudingn Liu}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\law}{\mathcal L}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\raggedbottom
+\frenchspacing
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.15em}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Preliminary Research Draft}}\par
+\vspace{9pt}
+{\fontsize{19}{23}\selectfont\bfseries\color{ink} Concavity of the mean length of a longest\\increasing subsequence\par}
+\vspace{8pt}
+{\large Zhoudingn Liu}\par
+\vspace{3pt}
+{\small 31 December 2026}
+\end{center}
+\vspace{1pt}
+\begin{abstract}
+Let $a_n$ be the expected length of a longest increasing subsequence of a uniform permutation of size $n$. We show that $a_{n+1}-a_n$ is decreasing, with just one equality between consecutive increments. This answers a question of Arlotto, Nguyen and Steele. The second difference has a simple interpretation. Its negative is the probability that two successive boxes of a Plancherel growth process are added one directly below the other in the first two rows. The same argument applies to unions of increasing subsequences and to decreasing weights on growing order ideals.
+\end{abstract}
+
+\section{The offline problem}
+
+Let $X_1,X_2,\ldots$ be independent observations from a common continuous distribution. Write $L_n$ for the largest number of observations among the first $n$ that form a strictly increasing subsequence in their original order. The entire sample is available when selecting the subsequence. Since the ranks form a uniform permutation, $a_n=\E L_n$ is independent of the sampling law. Put $a_0=0$.
+
+Arlotto, Nguyen and Steele \cite[Remark 10]{ANS} asked whether the concavity they obtained for the expected number of online selections also holds for the offline optimum. The leading asymptotics of $a_n$ alone do not control the sign of a second difference.
+
+\begin{theorem}\label{t:main}
+For every $n\ge1$,
+\[
+                    2a_n\ge a_{n-1}+a_{n+1}.
+\]
+Equality holds exactly at $n=2$.
+\end{theorem}
+
+Here is a direct proof. Let $\Lambda_m$ be the Young diagram obtained by Robinson--Schensted insertion of the first $m$ observations. For a partition $\lambda$ of $m$ let $f^\lambda$ count its standard Young tableaux and write $\mu\gtrdot\lambda$ when $\mu$ covers $\lambda$ by one box. We use zero parts after the last nonempty row. Schensted's theorem \cite{S} gives $L_m=\Lambda_{m,1}$.
+
+A specific path of shapes from the empty diagram to $\lambda$ specifies one recording tableau. There are $f^\lambda$ possible insertion tableaux for the rank permutation, so this path has probability $f^\lambda/m!$. Dividing the probabilities of successive paths yields
+\begin{equation}\label{eq:up}
+ \PP(\Lambda_{m+1}=\mu\mid\Lambda_0,\ldots,\Lambda_m=\lambda)
+       =\frac{f^\mu}{(m+1)f^\lambda},\qquad \mu\gtrdot\lambda .
+\end{equation}
+In particular $\sum_{\mu\gtrdot\lambda} f^\mu=(m+1)f^\lambda$.
+
+\begin{proof}[Proof of Theorem \ref{t:main}]
+Write $\lambda^+=\lambda+e_1$ for adding a first-row box. Let $p(\lambda)=f^{\lambda^+}/((m+1)f^\lambda)$ be the conditional probability of a first-row increment. By \eqref{eq:up},
+\[
+ p(\lambda)-\E[p(\Lambda_{m+1})\mid\Lambda_m=\lambda]
+ =\frac{\displaystyle\sum_{\nu\gtrdot\lambda^+}f^\nu
+      -\displaystyle\sum_{\mu\gtrdot\lambda}f^{\mu^+}}
+       {(m+1)(m+2)f^\lambda}.
+\]
+The map $\mu\mapsto\mu^+$ injects the covers of $\lambda$ into those of $\lambda^+$. Lengthening the first row preserves every available addition and can open just one new possibility, in row two. This occurs precisely when $\lambda_1=\lambda_2$. The omitted diagram is then $\lambda+e_1+e_2$.
+
+Taking expectations and using the shape probabilities $(f^\lambda)^2/m!$ gives the exact formula
+\begin{equation}\label{eq:curve}
+ 2a_{m+1}-a_m-a_{m+2}
+    =\frac{1}{(m+2)!}
+       \sum_{\substack{\lambda\vdash m\\ \lambda_1=\lambda_2}}
+               f^\lambda f^{\lambda+e_1+e_2}.
+\end{equation}
+At $m=0$ the empty diagram contributes $1/2$. At $m=1$ the sum is empty. For every $m\ge2$ the single column $(1^m)$ contributes positively.
+\end{proof}
+
+\section{Two additions to an order ideal}
+
+The cancellation in \eqref{eq:curve} uses only a local symmetry of the growth law. Consider finite order ideals $I_m$ of a countable poset, starting from the empty ideal and growing by one element $B_{m+1}$ at each step. An ideal contains every predecessor of each of its elements. Let $\F_m$ record the growth history. Assume that conditionally on each history, two legal orders of the same next two elements have equal probability. This property follows from \eqref{eq:up} in the Young lattice by telescoping.
+
+\begin{proposition}\label{p:ideal}
+If $w$ is a nonnegative order-reversing weight with integrable increments, then $p_m=\E[w(B_{m+1})\mid\F_m]$ is a supermartingale. More precisely,
+\begin{align*}
+ p_m-\E[p_{m+1}\mid\F_m]
+ &=\sum_{x<y} (w(x)-w(y))\,
+      \PP(B_{m+1}=x,B_{m+2}=y\mid\F_m).
+\end{align*}
+Thus $\E\sum_{x\in I_m}w(x)$ is concave in $m$.
+\end{proposition}
+
+\begin{proof}
+Expand the conditional expectation of $w(B_{m+1})-w(B_{m+2})$. If the two additions are incomparable, each was already available before the other was added. Exchanging their order cancels the two terms by the assumed symmetry. For comparable elements the smaller must come first. Integrability permits the pairing, and every surviving term is nonnegative.
+\end{proof}
+
+\clearpage
+\section{Greene sums and random sample sizes}
+
+Let $G_{n,k}$ be the maximum total size of at most $k$ pairwise disjoint increasing subsequences and put $g_{n,k}=\E G_{n,k}$. Greene's theorem \cite{G} identifies $G_{n,k}$ with the number of boxes in the first $k$ rows of $\Lambda_n$.
+
+\begin{corollary}
+For $k\ge2$, $2g_{n,k}-g_{n-1,k}-g_{n+1,k}$ is zero for $1\le n<k$ and strictly positive for $n\ge k$.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition \ref{p:ideal} on the coordinatewise ordered positive lattice with weight $\ind_{\{i\le k\}}$ at $(i,j)$. Two comparable consecutive additions must form a cover relation, since any intervening element would have to enter between them. The only positive contribution comes from a box in row $k$ followed by the box immediately below. Its probability is
+\[
+ \frac1{(m+2)!}
+ \sum_{\substack{\lambda\vdash m\\
+              \lambda_{k-1}>\lambda_k=\lambda_{k+1}}}
+       f^\lambda f^{\lambda+e_k+e_{k+1}},\qquad m=n-1 .
+\]
+The sum is empty for $m<k-1$. Otherwise the partition $(m-k+2,1^{k-2})$ has exactly $k-1$ nonempty rows and contributes positively.
+\end{proof}
+
+Finally, if $N$ is an independent nonnegative integer sample size with integer mean $n$, then
+\[
+                   \E L_N\le a_n,\qquad \E G_{N,k}\le g_{n,k}.
+\]
+These follow by conditioning and applying Jensen's inequality to the piecewise linear interpolants. For the first inequality a nonconstant $N$ gives equality exactly when $n=2$ and $N$ is supported on $\{1,2,3\}$. Indeed, \eqref{eq:curve} makes $[1,3]$ the only maximal affine interval containing an integer in its interior.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{ANS} A. Arlotto, V. V. Nguyen and J. M. Steele.
+Optimal online selection of a monotone subsequence: a central limit theorem.
+\emph{Stochastic Process. Appl.} \textbf{125} (2015), 3596--3622.
+\doi{10.1016/j.spa.2015.03.009}.
+\bibitem{G} C. Greene. An extension of Schensted's theorem.
+\emph{Adv. Math.} \textbf{14} (1974), 254--265.
+\bibitem{S} C. Schensted. Longest increasing and decreasing subsequences.
+\emph{Canad. J. Math.} \textbf{13} (1961), 179--191.
+\end{thebibliography}
+\end{document}
